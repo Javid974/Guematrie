@@ -16,6 +16,7 @@ export class FinalVibrationTableComponent {
   @Input() finalVibrationResult: FinalVibrationResult = {
     lectureA: [],
     lectureB: [],
+    lectureC: null,
     lectureAGroups: [],
     shouldBeReturn: 0,
     evolvingKarma: 0,
@@ -45,7 +46,23 @@ export class FinalVibrationTableComponent {
     evolvingKarmaDetail: [],
   };
 
-  readonly upcomingReadings: string[] = ['Lecture C'];
+  getLectureCExpressions(): string[] {
+    const target = this.finalVibrationResult.lectureC?.summationTarot;
+    if (!this.birthDate || target === null || target === undefined) return [];
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(this.birthDate);
+    if (!match) return [];
+
+    const [, year, month, day] = match;
+    let digits = (day + month + year).split('').map(Number);
+    let sum = digits.reduce((total, digit) => total + digit, 0);
+    const expressions = [digits.join('+') + '=' + sum];
+    while (sum !== target && sum > 9) {
+      digits = String(sum).split('').map(Number);
+      sum = digits.reduce((total, digit) => total + digit, 0);
+      expressions.push(digits.join('+') + '=' + sum);
+    }
+    return expressions;
+  }
 
   getLectureBExpression(): string {
     if (!this.birthDate) return '';

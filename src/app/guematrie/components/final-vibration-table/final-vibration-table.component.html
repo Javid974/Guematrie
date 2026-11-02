@@ -183,9 +183,27 @@
               </div>
             </section>
 
-            <section *ngFor="let reading of upcomingReadings" class="interpretation-panel">
-              <div class="section-title">{{ reading }}</div>
-              <p>Contenu a venir.</p>
+            <section class="interpretation-panel lecture-c-panel">
+              <div class="section-title">Lecture C</div>
+              <ng-container *ngIf="finalVibrationResult.lectureC as lectureC; else noLectureC">
+                <div class="tarot-expression" *ngFor="let expression of getLectureCExpressions()">
+                  {{ expression }}
+                </div>
+                <div class="tarot-card-preview" *ngIf="lectureC.tarotCard as tarotCard">
+                  <img
+                    *ngIf="getTarotImageUrl(lectureC)"
+                    class="tarot-card-image"
+                    [src]="getTarotImageUrl(lectureC)"
+                    [alt]="tarotCard.name || 'Carte de tarot'"
+                  />
+                  <div class="tarot-card-description" *ngIf="tarotCard.description">
+                    {{ tarotCard.description }}
+                  </div>
+                </div>
+              </ng-container>
+              <ng-template #noLectureC>
+                <p>Aucun tarot disponible pour la lecture C.</p>
+              </ng-template>
             </section>
           </div>
         </td>

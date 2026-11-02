@@ -17,6 +17,7 @@ class FinalVibrationTableStubComponent {
   @Input() finalVibrationResult: FinalVibrationResult = {
     lectureA: [],
     lectureB: [],
+    lectureC: null,
     lectureAGroups: [],
     shouldBeReturn: 0,
     evolvingKarma: 0,
@@ -75,6 +76,7 @@ describe('FinalVibrationComponent', () => {
               of({
                 lectureA: [],
     lectureB: [],
+    lectureC: null,
     lectureAGroups: [],
                 shouldBeReturn: 11,
                 evolvingKarma: 9,

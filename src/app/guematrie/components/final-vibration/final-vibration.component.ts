@@ -73,6 +73,7 @@ export class FinalVibrationComponent implements OnInit {
     return {
       lectureA: [],
     lectureB: [],
+    lectureC: null,
     lectureAGroups: [],
     shouldBeReturn: 0,
       evolvingKarma: 0,
