@@ -100,7 +100,7 @@ describe('FinalVibrationTableComponent', () => {
     expect(panel.queryAll(By.css('.tarot-expression')).map(el => el.nativeElement.textContent.trim()))
       .toEqual(['1+1+0+8+1+9+8+3=31', '3+1=4']);
     const image = panel.query(By.css('img')).nativeElement;
-    expect(image.getAttribute('src')).toBe(environment.imageBaseUrl + 'tarot4.png');
+    expect(image.getAttribute('src')).toBe(environment.imageBaseUrl + '/tarot4.png');
     expect(image.alt).toBe('Carte 4');
     expect(panel.query(By.css('.tarot-card-description')).nativeElement.textContent.trim()).toBe('Description du tarot');
   });

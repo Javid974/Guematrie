@@ -3,7 +3,7 @@ import { VibrationColor } from 'src/app/emum/vibration-color.enum';
 import { FinalVibrationResult } from 'src/models/finalVibrationResult.model';
 import { vibrationTarot } from 'src/models/vibrationTarot.model';
 import { Vibration } from 'src/models/vibration.model';
-import { environment } from 'src/environments/environment';
+import { buildTarotImageUrl } from 'src/app/tarot-image-url';
 
 @Component({
   selector: 'app-final-vibration-table',
@@ -116,16 +116,6 @@ export class FinalVibrationTableComponent {
   }
 
   getTarotImageUrl(vibrationTarot: vibrationTarot | null | undefined): string {
-    const imagePath = vibrationTarot?.tarotCard?.imagePath;
-
-    if (!imagePath) {
-      return '';
-    }
-
-    if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
-      return imagePath;
-    }
-
-    return `${environment.imageBaseUrl}${imagePath}`;
+    return buildTarotImageUrl(vibrationTarot?.tarotCard?.imagePath);
   }
 }

@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { VibrationColor } from 'src/app/emum/vibration-color.enum';
 import { VibrationResult } from 'src/models/vibrationResult.model';
-import { environment } from 'src/environments/environment';
+import { buildTarotImageUrl } from 'src/app/tarot-image-url';
 
 @Component({
   selector: 'app-vibration-table',
@@ -69,16 +69,6 @@ export class VibrationTableComponent {
   }
 
   getTarotImageUrl(): string {
-    const imagePath = this.vibrationResult?.vibrationTarot?.tarotCard?.imagePath;
-
-    if (!imagePath) {
-      return '';
-    }
-
-    if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
-      return imagePath;
-    }
-
-    return `${environment.imageBaseUrl}${imagePath}`;
+    return buildTarotImageUrl(this.vibrationResult?.vibrationTarot?.tarotCard?.imagePath);
   }
 }

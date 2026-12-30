@@ -1,6 +1,6 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { TarotService } from 'src/services//tarot.service';
-import { environment } from 'src/environments/environment';
+import { buildTarotImageUrl } from 'src/app/tarot-image-url';
 import { Tarot } from 'src/models/tarot.model';
 import { saveAs } from 'file-saver';
 import { switchMap } from 'rxjs';
@@ -29,7 +29,7 @@ export class AdminTarotComponent implements OnInit {
       next: (data) => {
         this.cards = data.map((card: Tarot) => ({
           ...card,
-          imagePath: `${environment.imageBaseUrl}${card.imagePath}`
+          imagePath: buildTarotImageUrl(card.imagePath)
         }));
       },
       error: (err) => console.error('Failed to load tarot cards:', err)
@@ -61,7 +61,7 @@ export class AdminTarotComponent implements OnInit {
       next: (data) => {
         this.cards = data.map((card: Tarot) => ({
           ...card,
-          imagePath: `${environment.imageBaseUrl}${card.imagePath}`
+          imagePath: buildTarotImageUrl(card.imagePath)
         }));
         this.displayService.showSuccessToast('Import des cartes de tarot reussi');
         input.value = '';

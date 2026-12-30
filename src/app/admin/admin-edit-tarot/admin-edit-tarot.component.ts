@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Tarot } from 'src/models/tarot.model';
 import { Vibration } from 'src/models/vibration.model';
-import { environment } from 'src/environments/environment';
+import { buildTarotImageUrl } from 'src/app/tarot-image-url';
 import { DisplayService } from 'src/services/display.service';
 import { TarotService } from 'src/services/tarot.service';
 import { VibrationService } from 'src/services/vibration.service';
@@ -57,24 +57,11 @@ export class AdminEditTarotComponent implements OnInit {
           vibrationId: data.vibrationId,
           imagePath: data.imagePath
         });
-        this.previewImagePath = this.buildImageUrl(data.imagePath);
+        this.previewImagePath = buildTarotImageUrl(data.imagePath);
       });
     }
 
     this.loadVibrations();
-  }
-
-  private buildImageUrl(path?: string | null): string {
-    if (!path) {
-      return '';
-    }
-
-    if (/^https?:\/\//i.test(path)) {
-      return path;
-    }
-
-    const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-    return `${environment.imageBaseUrl}${normalizedPath}`;
   }
 
   onFileChange(event: Event): void {
